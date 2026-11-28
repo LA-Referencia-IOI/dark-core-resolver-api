@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "formats": [
+    {
+      "id": "xoai",
+      "label": "DSpace XOAI",
+      "namespace": "http://www.lyncode.com/xoai",
+      "root": "metadata",
+      "media_types": [
+        "application/xml"
+      ]
+    },
+    {
+      "id": "oai_dc",
+      "label": "OAI Dublin Core",
+      "namespace": "http://www.openarchives.org/OAI/2.0/oai_dc/",
+      "root": "dc",
+      "media_types": [
+        "application/xml"
+      ]
+    },
+    {
+      "id": "dim",
+      "label": "DSpace Intermediate Metadata",
+      "namespace": "http://www.dspace.org/xmlns/dspace/dim",
+      "root": "dim",
+      "media_types": [
+        "application/xml"
+      ]
+    },
+    {
+      "id": "mods",
+      "label": "MODS",
+      "namespace": "http://www.loc.gov/mods/v3",
+      "root": "mods",
+      "media_types": [
+        "application/xml"
+      ]
+    },
+    {
+      "id": "datacite",
+      "label": "DataCite",
+      "namespace": "http://datacite.org/schema/kernel-4",
+      "root": "resource",
+      "media_types": [
+        "application/xml",
+        "application/json"
+      ]
+    },
+    {
+      "id": "openaire4",
+      "label": "OpenAIRE Guidelines v4",
+      "namespace": "http://namespace.openaire.eu/schema/oaire/",
+      "root": "resource",
+      "media_types": [
+        "application/xml"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "https://www.openarchives.org/OAI/2.0/oai_dc.xsd": {
+    "file": "schema.xsd",
+    "sha256": "7383d21bca49c1186627e820a5da7ec209febfc5b4295fada39720ad0cebee9a"
+  },
+  "https://dublincore.org/schemas/xmls/simpledc20021212.xsd": {
+    "file": "simpledc20021212.xsd",
+    "sha256": "e9542e0cd08b59ad3ad994f50226dd7e6707792327b08f46eaa6250dd728d3aa"
+  },
+  "https://www.w3.org/2001/03/xml.xsd": {
+    "file": "xml.xsd",
+    "sha256": "0ed94db44402526e7a683424d0bd4b65e5bc50e65d9b9a762b11b30bae06d0c8",
+    "local_changes": "Removed the external XMLSchema.dtd declaration; imports and instance validation work offline."
+  }
+}

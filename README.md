@@ -24,9 +24,15 @@ The service does not keep:
 
 - `GET /api/v1/arks/{ark}` redirects to the on-chain target
 - `GET /api/v1/arks/{ark}?info` returns a public Level-1 projection
-- `GET /api/v1/arks/{ark}?metadata` returns Level-2 raw metadata with the media type declared in `L1.original_metadata.media_type`
+- `GET /api/v1/arks/{ark}?metadata` prefers the configured representation (`RESOLVER_DEFAULT_METADATA_SCHEMA`, initially `oai_dc`) and redirects to the original when the conversion is unavailable
+- `?metadata=<format>` selects a representation from the [conversion matrix](docs/api-reference.md)
+- `?metadata=original` returns the exact published Level-2 bytes and their declared media type
 
-The `?info` projection omits internal metadata CIDs. The `?metadata` view
+The [MIME and UTF-8 deposit contract](docs/api-reference.md#mime-types-and-the-utf-8-deposit-contract)
+describes the XML and JSON readers, the original download, and how to diagnose
+an encoding mismatch.
+
+The `?info` projection omits internal metadata CIDs. The `?metadata=original` view
 returns the original document unchanged, including any identifiers it contains.
 
 ## Resolution Model

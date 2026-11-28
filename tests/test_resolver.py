@@ -1,9 +1,9 @@
 """Tests for dARK Core Resolver API."""
 
-from unittest.mock import MagicMock
+from lxml import etree as ET
 
 from dark_core_lib.exceptions import ARKNotFoundError
-from dark_core_lib.metadata import MetadataNotFoundError, StoredDocument
+from dark_core_lib.metadata import MetadataNotFoundError
 
 
 def test_get_ark_redirects_to_target(client):
@@ -26,34 +26,21 @@ def test_get_ark_info_returns_l1_without_cids(client):
     assert "internal-level2-cid" not in payload
 
 
-def test_get_ark_metadata_returns_l2_raw(client):
+def test_get_ark_metadata_defaults_to_dublin_core(client):
     response = client.get("/api/v1/arks/ark:/12345/test001?metadata")
 
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("application/xml")
-    assert response.text == "<record><title>Test Resource</title></record>"
+    assert ET.fromstring(response.content)[0].text == "Test Resource"
 
 
-def test_get_ark_metadata_can_return_json(client, mock_storage):
-    mock_storage.get_document.side_effect = [
-        StoredDocument(
-            content=(
-                b'{"$schema":"x","schema_version":"1.0","title":"A","authors":["B"],'
-                b'"year":2024,"original_metadata":{"schema":"datacite","media_type":"application/json","cid":"internal-level2-json"}}'
-            ),
-            content_type="application/octet-stream",
-        ),
-        StoredDocument(
-            content=b'{"identifier":"10.1234/demo"}',
-            content_type="application/octet-stream",
-        ),
-    ]
-
-    response = client.get("/api/v1/arks/ark:/12345/test001?metadata")
-
+def test_get_original_json(client, publish):
+    raw = b'{ "identifier": "10.1234/demo" }\n'
+    publish("datacite", "application/json", raw)
+    response = client.get("/api/v1/arks/ark:/12345/test001?metadata=original")
     assert response.status_code == 200
-    assert response.headers["content-type"].startswith("application/json")
-    assert response.json() == {"identifier": "10.1234/demo"}
+    assert response.headers["content-type"] == "application/json"
+    assert response.content == raw
 
 
 def test_get_ark_rejects_info_and_metadata_together(client):

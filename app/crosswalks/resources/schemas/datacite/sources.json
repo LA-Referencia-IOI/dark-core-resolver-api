@@ -1,0 +1,50 @@
+{
+  "https://schema.datacite.org/meta/kernel-4.7/metadata.xsd": {
+    "file": "schema.xsd",
+    "sha256": "be878f9afddeb677ec4cd274233de0c328246748305d9f58ee78352714412522"
+  },
+  "https://schema.datacite.org/meta/kernel-4.7/include/xml.xsd": {
+    "file": "xml.xsd",
+    "sha256": "cc701736c42cc64126fad063bb95f94484b5de3b5f808a86ea098b0957aff829"
+  },
+  "https://schema.datacite.org/meta/kernel-4.7/include/datacite-titleType-v4.xsd": {
+    "file": "datacite-titleType-v4.xsd",
+    "sha256": "03b4eb8c8b71ca2ef95b6a921be654f0dd18b4d89616a12708198d67f6fa463a"
+  },
+  "https://schema.datacite.org/meta/kernel-4.7/include/datacite-contributorType-v4.xsd": {
+    "file": "datacite-contributorType-v4.xsd",
+    "sha256": "bf70f146ac4b1874877b8248b3f4cb2e1ba676ac90c52a8b862639cc7b2c8afa"
+  },
+  "https://schema.datacite.org/meta/kernel-4.7/include/datacite-dateType-v4.xsd": {
+    "file": "datacite-dateType-v4.xsd",
+    "sha256": "d6bf5a93077dccfb53aa73929e41c3d16d0b95920c64e76e655240367dc48812"
+  },
+  "https://schema.datacite.org/meta/kernel-4.7/include/datacite-resourceType-v4.xsd": {
+    "file": "datacite-resourceType-v4.xsd",
+    "sha256": "57098b3aac1af97ddc0dce5b33a3b1db9fa8e45f84fbcaa8cf7598dd1f08787a"
+  },
+  "https://schema.datacite.org/meta/kernel-4.7/include/datacite-relationType-v4.xsd": {
+    "file": "datacite-relationType-v4.xsd",
+    "sha256": "248255d472bdb792065520d79f966c6d55d0997cf709877b3b8ebbf634e0d3d9"
+  },
+  "https://schema.datacite.org/meta/kernel-4.7/include/datacite-relatedIdentifierType-v4.xsd": {
+    "file": "datacite-relatedIdentifierType-v4.xsd",
+    "sha256": "1f838e3bc6a92e6f7fb419335664c258ee1864822e2af40fae5e4a65545079ad"
+  },
+  "https://schema.datacite.org/meta/kernel-4.7/include/datacite-funderIdentifierType-v4.xsd": {
+    "file": "datacite-funderIdentifierType-v4.xsd",
+    "sha256": "eab86e3c6fb0d24d3508559e667641862838b988fe14147dc187ebd79c9bcfe8"
+  },
+  "https://schema.datacite.org/meta/kernel-4.7/include/datacite-descriptionType-v4.xsd": {
+    "file": "datacite-descriptionType-v4.xsd",
+    "sha256": "b69733e1cffe134eada14d604db17dcf913c21bc8552f6b7debcd3ce04eba3e9"
+  },
+  "https://schema.datacite.org/meta/kernel-4.7/include/datacite-nameType-v4.xsd": {
+    "file": "datacite-nameType-v4.xsd",
+    "sha256": "a841e852c1cf00e6301f489ce6b85d94017b6cffbdce991d2b7a5e7e27921e5a"
+  },
+  "https://schema.datacite.org/meta/kernel-4.7/include/datacite-numberType-v4.xsd": {
+    "file": "datacite-numberType-v4.xsd",
+    "sha256": "e9f9e3c66b34a4476bab683058734f22922d167f76e642db0c05a50842b94241"
+  }
+}

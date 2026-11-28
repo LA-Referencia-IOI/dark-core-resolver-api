@@ -1,0 +1,50 @@
+{
+  "unknown_resource_type": {
+    "types": {
+      "resourceTypeGeneral": "Article"
+    }
+  },
+  "given_name_only_creator": {
+    "creators": [
+      {
+        "givenName": "Ada",
+        "familyName": "Lovelace"
+      }
+    ]
+  },
+  "bad_optional_date": {
+    "dates": [
+      {
+        "date": "2024",
+        "dateType": "BAD"
+      }
+    ]
+  },
+  "broken_subject": {
+    "subjects": [
+      {
+        "subject": 42
+      }
+    ]
+  },
+  "extra_escaped_surrogate": {
+    "externalTest": "\ud855"
+  },
+  "bad_identifier_scheme": {
+    "identifiers": [
+      {
+        "identifier": "foo"
+      }
+    ]
+  },
+  "invalid_second_name": {
+    "creators": [
+      {
+        "name": "Ada"
+      },
+      {
+        "name": ""
+      }
+    ]
+  }
+}

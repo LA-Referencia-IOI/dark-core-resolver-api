@@ -1,0 +1,14 @@
+{
+  "https://www.loc.gov/standards/mods/v3/mods-3-8.xsd": {
+    "file": "schema.xsd",
+    "sha256": "ded45d61d3378d4bed750d8f80633bb0b37e1883afd3a106eef6225c54737a18"
+  },
+  "https://www.loc.gov/mods/xml.xsd": {
+    "file": "xml.xsd",
+    "sha256": "8ef35874d6947cfd6dc2de1667ac9b70cdee666c3571dd05cfcc7881576f73ae"
+  },
+  "https://www.loc.gov/standards/mets/xlink.xsd": {
+    "file": "xlink.xsd",
+    "sha256": "f1f5bb6003165cdd8f6c1fcc32f8fd1f965e1681010f3b9806d9460bcffa8a3c"
+  }
+}

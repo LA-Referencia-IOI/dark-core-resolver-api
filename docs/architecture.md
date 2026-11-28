@@ -9,13 +9,13 @@ optional metadata views.
 
 | Path | Role |
 |---|---|
-| `app/main.py` | `create_app()`: FastAPI app (`/docs`, `/redoc`), permissive CORS, exception handlers, `/api/v1` router, health endpoints, lifespan hooks |
+| `app/main.py` | `create_app()`: FastAPI app (`/docs`, `/redoc`), public CORS, `/api/v1` router, health endpoints, lifespan hooks |
 | `app/api/router.py`, `app/api/arks.py` | One catch-all route `GET\|HEAD /api/v1/arks/{ark:path}` |
-| `app/services/resolver_service.py` | `ResolverService`: redirect, public info, raw metadata |
-| `app/dependencies.py` | Process-wide read-only `DARKCoreClient` and `MetadataStorage` (initialized in the lifespan) |
+| `app/services/resolver_service.py` | `ResolverService`: redirect, public info, reads of published L1 and L2 |
+| `app/dependencies.py` | Application-scoped read-only `DARKCoreClient` and `MetadataStorage` (initialized in the lifespan) |
 | `app/config.py` | `Settings` (pydantic-settings), `.env.integration` preferred over `.env` when present |
 | `app/models/public.py` | `ArkInfoResponse`, `AlternateIdentifierResponse` |
-| `app/exceptions/handlers.py` | Maps `ValueError` to `400` |
+| `app/crosswalks/` | Bounded XML conversion, offline XSLT and direct bibliographic projections |
 | `tests/` | `test_resolver.py` with mocked chain client and storage (`conftest.py`) |
 
 ## Dependencies on `dark-core-lib`
@@ -48,7 +48,7 @@ sequenceDiagram
         R->>S: load Level-1 by cid
         R->>S: load Level-2 by original_metadata.cid
         S-->>R: raw bytes
-        R-->>C: 200 raw document, Content-Type = original_metadata.media_type
+        R-->>C: 200 selected representation (configured default, initially OAI DC)
     end
 ```
 
@@ -57,9 +57,15 @@ sequenceDiagram
 - Level 1 is always JSON. Level 2 is raw bytes: storage keeps no semantics, and the
   resolver rebuilds the content type from `L1.original_metadata.media_type`.
 - The structured `?info` projection does not add the stored metadata CIDs. The
-  raw `?metadata` response returns the original document unchanged.
+  raw `?metadata=original` response returns the original document unchanged.
 - If storage is down, the default redirect still works as long as the chain is
   healthy; `?info` and `?metadata` need storage.
+
+The application compiles its trusted XSLT files once during startup. Chain reads,
+Store reads and transformation use synchronous route handlers in the server's
+worker pool. Each process limits concurrent transformations independently.
+Source and generated XML are validated against the Resolver's packaged profiles.
+The transformations cannot read arbitrary files or reach the network.
 
 ## ARK input forms
 
@@ -77,7 +83,10 @@ response of `?info` uses the compact canonical form.
 | Chain resolution error (`ARKError`) | `502` |
 | Level-1 CID empty, not found in storage, backend error or invalid payload | `502` |
 | `?metadata` without a Level-2 CID, or Level-2 not found | `404` |
-| `?metadata` with storage backend error | `502` |
+| Unavailable default representation | `303` to `?metadata=original` |
+| Unavailable explicitly requested representation | `406` with an alternate link to the original |
+| Invalid published document or unavailable storage backend | `502` |
+| All transformation slots occupied | `503` |
 
 ## Deployment topology
 

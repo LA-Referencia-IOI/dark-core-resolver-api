@@ -1,0 +1,10 @@
+<resource xmlns="http://namespace.openaire.eu/schema/oaire/"
+          xmlns:d="http://datacite.org/schema/kernel-4" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <d:titles><d:title xml:lang="pt">Ação, é, العربية y 日本語 🗃️</d:title></d:titles>
+  <d:creators><d:creator><d:creatorName>李明</d:creatorName></d:creator></d:creators>
+  <dc:publisher>Editor</dc:publisher><dc:language>por</dc:language>
+  <d:dates><d:date dateType="Issued">2026</d:date></d:dates>
+  <resourceType resourceTypeGeneral="literature" uri="http://purl.org/coar/resource_type/c_6501">journal article</resourceType>
+  <d:identifier identifierType="DOI">10.1234/metadata-fixture</d:identifier>
+  <d:rights rightsURI="http://purl.org/coar/access_right/c_abf2">open access</d:rights>
+</resource>

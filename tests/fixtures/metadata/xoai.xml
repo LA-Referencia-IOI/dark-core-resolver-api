@@ -1,0 +1,12 @@
+<metadata xmlns="http://www.lyncode.com/xoai">
+  <element name="dc">
+    <element name="title"><element name="pt"><field name="value">Ação, é, العربية y 日本語 🗃️</field></element></element>
+    <element name="contributor"><element name="author"><element name="none"><field name="value">李明</field></element></element></element>
+    <element name="language"><element name="iso"><element name="none"><field name="value">pt</field></element></element></element>
+    <element name="rights"><element name="none"><field name="value">open access</field></element></element>
+    <element name="publisher"><element name="none"><field name="value">Editor</field></element></element>
+    <element name="date"><element name="issued"><element name="none"><field name="value">2026</field></element></element></element>
+    <element name="type"><element name="none"><field name="value">journal article</field></element></element>
+    <element name="identifier"><element name="doi"><element name="none"><field name="value">10.1234/metadata-fixture</field></element></element><element name="uri"><element name="none"><field name="value">https://example.org/record/1</field></element></element></element>
+  </element>
+</metadata>

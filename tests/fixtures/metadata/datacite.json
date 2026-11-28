@@ -1,0 +1,16 @@
+{
+  "data": {
+    "type": "dois",
+    "id": "10.1234/metadata-fixture",
+    "attributes": {
+      "doi": "10.1234/metadata-fixture",
+      "creators": [{"name": "李明", "affiliation": [{"name": "Biblioteca"}]}],
+      "titles": [{"title": "Ação, é, العربية y 日本語 🗃️", "lang": "pt"}],
+      "publisher": "Editor",
+      "publicationYear": 2026,
+      "types": {"resourceTypeGeneral": "Dataset", "resourceType": "Dataset"},
+      "subjects": [{"subject": "résumé", "lang": "fr"}],
+      "relatedIdentifiers": [{"relatedIdentifier": "10.1234/related", "relatedIdentifierType": "DOI", "relationType": "Cites"}]
+    }
+  }
+}

@@ -29,10 +29,11 @@ pip install -e ../dark-core-lib
 pytest                      # testpaths = tests
 ```
 
-`tests/test_resolver.py` mocks the blockchain client and storage; no node is
-needed. It covers redirect, `?info` without CIDs, raw `?metadata` (XML and JSON),
-the `?info`+`?metadata` rejection, `404`, `502` on a missing Level 1, compact input
-and rejection of repeated prefix slashes.
+The tests exercise the HTTP API against a simulated chain and Store. They cover
+all supported conversions, unsupported pairs, insufficient fields, schema
+validation, encoding errors, exact original bytes, bounded transformation
+capacity and HTTP HEAD. Logs report schema, target, outcome and elapsed
+milliseconds under `metadata_representation`.
 
 ## In a deployment
 

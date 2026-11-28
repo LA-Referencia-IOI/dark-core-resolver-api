@@ -1,0 +1,6 @@
+<mods xmlns="http://www.loc.gov/mods/v3" version="3.8">
+  <titleInfo lang="pt"><title>Ação, é, العربية y 日本語 🗃️</title></titleInfo>
+  <name type="personal"><namePart>李明</namePart><role><roleTerm type="code">aut</roleTerm></role></name>
+  <originInfo><dateIssued>2026</dateIssued></originInfo>
+  <location><url>https://example.org/record/1</url></location>
+</mods>

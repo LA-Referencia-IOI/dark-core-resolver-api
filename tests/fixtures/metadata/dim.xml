@@ -1,0 +1,6 @@
+<dim xmlns="http://www.dspace.org/xmlns/dspace/dim">
+  <field mdschema="dc" element="title" lang="pt">Ação, é, العربية y 日本語 🗃️</field>
+  <field mdschema="dc" element="contributor" qualifier="author">李明</field>
+  <field mdschema="dc" element="date" qualifier="issued">2026</field>
+  <field mdschema="dc" element="identifier" qualifier="uri">https://example.org/record/1</field>
+</dim>

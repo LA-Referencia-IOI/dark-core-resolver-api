@@ -1,28 +1,21 @@
 """Pytest fixtures for dARK Core Resolver API."""
 
 import json
-import sys
 from datetime import datetime
-from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
 from fastapi.testclient import TestClient
 
 
-_COMPONENTS_ROOT = Path(__file__).resolve().parents[3]
-_CORE_LIB_ROOT = _COMPONENTS_ROOT / "libraries" / "dark-core-lib"
-if str(_CORE_LIB_ROOT) not in sys.path:
-    sys.path.insert(0, str(_CORE_LIB_ROOT))
+from dark_core_lib.metadata import MetadataNotFoundError, StoredDocument
+from dark_core_lib.models import ARKInfo
+
+from app.config import get_settings
+from app.main import create_app
 
 
-from dark_core_lib.metadata import StoredDocument  # noqa: E402
-from dark_core_lib.models import ARKInfo  # noqa: E402
-
-from app.main import app  # noqa: E402
-import app.dependencies as dependencies_module  # noqa: E402
-from app.api.arks import get_resolver_service  # noqa: E402
-from app.dependencies import get_corelib_client, get_metadata_storage  # noqa: E402
+DC_RECORD = b'<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Test Resource</dc:title></oai_dc:dc>'
 
 
 @pytest.fixture
@@ -81,14 +74,14 @@ def mock_storage(level1_payload):
             content_type="application/json",
         ),
         "internal-level2-cid": StoredDocument(
-            content=b"<record><title>Test Resource</title></record>",
+            content=DC_RECORD,
             content_type="application/octet-stream",
         ),
     }
 
     def _get_document(cid: str):
         if cid not in documents:
-            raise KeyError(cid)
+            raise MetadataNotFoundError(cid)
         return documents[cid]
 
     mock.get_document.side_effect = _get_document
@@ -96,19 +89,42 @@ def mock_storage(level1_payload):
 
 
 @pytest.fixture
-def client(mock_corelib, mock_storage):
-    """Create a test client with mocked dependencies."""
-    app.dependency_overrides[get_corelib_client] = lambda: mock_corelib
-    app.dependency_overrides[get_metadata_storage] = lambda: mock_storage
-    app.dependency_overrides[get_resolver_service] = lambda: get_resolver_service()
-    dependencies_module._corelib_client = mock_corelib
-    dependencies_module._metadata_storage = mock_storage
+def metadata_default():
+    return None
 
-    with patch("app.main.init_corelib_client", return_value=mock_corelib):
-        with patch("app.main.init_metadata_storage", return_value=mock_storage):
+
+@pytest.fixture
+def crosswalk_max_bytes():
+    return None
+
+
+@pytest.fixture
+def client(mock_corelib, mock_storage, metadata_default, crosswalk_max_bytes, monkeypatch, request):
+    """Create a test client with mocked dependencies."""
+    if metadata_default is None:
+        monkeypatch.delenv("RESOLVER_DEFAULT_METADATA_SCHEMA", raising=False)
+    else:
+        monkeypatch.setenv("RESOLVER_DEFAULT_METADATA_SCHEMA", metadata_default)
+    if crosswalk_max_bytes is not None:
+        monkeypatch.setenv("CROSSWALK_MAX_BYTES", str(crosswalk_max_bytes))
+    get_settings.cache_clear()
+    request.addfinalizer(get_settings.cache_clear)
+    app = create_app()
+    with patch("app.main.build_core_client", return_value=mock_corelib):
+        with patch("app.main.build_storage", return_value=mock_storage):
             with TestClient(app) as test_client:
                 yield test_client
+    mock_storage.close.assert_called_once()
 
-    app.dependency_overrides.clear()
-    dependencies_module._corelib_client = None
-    dependencies_module._metadata_storage = None
+
+@pytest.fixture
+def publish(mock_storage, level1_payload):
+    """Serve a specific source document through the same chain and storage path."""
+    def install(schema, mime, content):
+        level1_payload["original_metadata"].update(schema=schema, media_type=mime)
+        l1 = json.dumps(level1_payload, ensure_ascii=False).encode()
+        mock_storage.get_document.side_effect = lambda cid: StoredDocument(
+            content=l1 if cid == "internal-level1-cid" else content,
+            content_type="application/octet-stream",
+        )
+    return install

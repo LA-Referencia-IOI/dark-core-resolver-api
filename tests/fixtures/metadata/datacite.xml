@@ -1,0 +1,21 @@
+<resource xmlns="http://datacite.org/schema/kernel-4">
+  <identifier identifierType="DOI">10.1234/metadata-fixture</identifier>
+  <creators>
+    <creator>
+      <creatorName>李明</creatorName>
+      <affiliation>Biblioteca</affiliation>
+    </creator>
+  </creators>
+  <titles>
+    <title xml:lang="pt">Ação, é, العربية y 日本語 🗃️</title>
+  </titles>
+  <publisher>Editor</publisher>
+  <publicationYear>2026</publicationYear>
+  <resourceType resourceTypeGeneral="Dataset">Dataset</resourceType>
+  <subjects>
+    <subject xml:lang="fr">résumé</subject>
+  </subjects>
+  <relatedIdentifiers>
+    <relatedIdentifier relatedIdentifierType="DOI" relationType="Cites">10.1234/related</relatedIdentifier>
+  </relatedIdentifiers>
+</resource>
