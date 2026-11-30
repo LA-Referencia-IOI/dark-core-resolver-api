@@ -92,7 +92,8 @@ for the generated view and includes a link to the original bytes.
 | `target` | On-chain `url` |
 | `created_at`, `updated_at` | On-chain timestamps |
 | `metadata_schema` | `original_metadata.schema` of Level 1 |
-| `title`, `authors`, `year`, `publisher`, `resource_type`, `language`, `abstract`, `subjects`, `rights`, `alternate_urls` | Level 1 |
+| `title` | Required bibliographic field from Level 1 |
+| `authors`, `year`, `publisher`, `resource_type`, `language`, `abstract`, `subjects`, `rights`, `alternate_urls` | Level 1, or `null` when absent |
 | `alternate_identifiers` | List of `{schema, value}` or `null` when absent |
 
 The `?info` projection does not include the internal metadata CIDs. The raw

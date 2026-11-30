@@ -1,5 +1,6 @@
 """Tests for dARK Core Resolver API."""
 
+import pytest
 from lxml import etree as ET
 
 from dark_core_lib.exceptions import ARKNotFoundError
@@ -20,6 +21,8 @@ def test_get_ark_info_returns_l1_without_cids(client):
     data = response.json()
     assert data["ark"] == "ark:12345/test001"
     assert data["title"] == "Test Resource"
+    assert data["authors"] == ["Doe, Jane"]
+    assert data["year"] == 2025
     assert data["metadata_schema"] == "oai_dc"
     payload = response.text
     assert "internal-level1-cid" not in payload
@@ -41,6 +44,28 @@ def test_get_original_json(client, publish):
     assert response.status_code == 200
     assert response.headers["content-type"] == "application/json"
     assert response.content == raw
+
+
+@pytest.mark.parametrize("level1_payload", [{
+    "title": "Sólo un título",
+    "original_metadata": {"cid": "internal-level2-cid"},
+}])
+def test_title_only_l1_serves_info_and_original(client, publish):
+    raw = "<record><title>Sólo un título</title></record>\n".encode()
+    publish("repository-profile", "application/xml", raw)
+    path = "/api/v1/arks/ark:/12345/test001"
+
+    info = client.get(path + "?info")
+    assert info.status_code == 200
+    data = info.json()
+    assert data["title"] == "Sólo un título"
+    assert data["authors"] is None
+    assert data["year"] is None
+    assert data["metadata_schema"] == "repository-profile"
+
+    original = client.get(path + "?metadata=original")
+    assert original.status_code == 200
+    assert original.content == raw
 
 
 def test_get_ark_rejects_info_and_metadata_together(client):

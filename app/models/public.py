@@ -25,8 +25,8 @@ class ArkInfoResponse(BaseModel):
     metadata_schema: Optional[str] = None
 
     title: str
-    authors: list[str]
-    year: int
+    authors: Optional[list[str]] = None
+    year: Optional[int] = None
     publisher: Optional[str] = None
     resource_type: Optional[str] = None
     language: Optional[str] = None
