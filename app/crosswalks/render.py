@@ -82,7 +82,14 @@ class Crosswalks:
                 raise InsufficientFields("No bibliographic values mapped to the requested representation")
             if source != target:
                 validate_xml_profile(target, root)
-            return ET.tostring(root, encoding="UTF-8", xml_declaration=True)
+            # Add layout only to generated XML, respecting explicit whitespace preservation.
+            generated = source != target or media.family == "application/json"
+            preserve_space = any(
+                element.get("{http://www.w3.org/XML/1998/namespace}space") == "preserve"
+                for element in root.iter()
+            )
+            return ET.tostring(root, encoding="UTF-8", xml_declaration=True,
+                               pretty_print=generated and not preserve_space)
         except InsufficientFields as exc:
             raise RepresentationError(406, "insufficient_fields", str(exc)) from exc
         except MetadataFormatError as exc:
