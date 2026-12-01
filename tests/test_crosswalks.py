@@ -332,10 +332,11 @@ def test_original_accepts_declared_utf8_and_emits_safe_headers(client, publish):
     assert response.headers["content-type"] == XML_UTF8
     assert response.headers["x-content-type-options"] == "nosniff"
     assert response.headers["content-security-policy"] == "sandbox; default-src 'none'"
-    assert client.get(ARK + "?metadata=xoai").headers["content-security-policy"] == "sandbox; default-src 'none'"
-    assert client.get(ARK + "?metadata=oai_dc").headers["content-security-policy"] == (
-        "sandbox; default-src 'none'; style-src 'unsafe-inline'"
-    )
+    for target in ("xoai", "oai_dc"):
+        generated = client.get(ARK + "?metadata=" + target)
+        assert generated.headers["content-security-policy"] == (
+            "sandbox; default-src 'none'; style-src 'unsafe-inline'"
+        )
 
 
 def test_unsupported_and_missing_reference(client, mock_storage):

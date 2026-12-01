@@ -14,7 +14,7 @@ from dark_core_lib.metadata import (
 
 from app.crosswalks.formats import DEFAULT_METADATA_SCHEMA, supports_conversion
 from app.crosswalks.media import MediaType
-from app.crosswalks.render import Crosswalks, RepresentationError
+from app.crosswalks.render import XML_UTF8, Crosswalks, RepresentationError
 from app.models.public import AlternateIdentifierResponse, ArkInfoResponse
 
 
@@ -123,7 +123,7 @@ class ResolverService:
             try:
                 content, mime = self.crosswalks.render(ref.schema_, media, document.content, requested)
                 # Native XML viewers use inline styles to display their document tree.
-                if ref.schema_ != requested or media.family == "application/json":
+                if mime == XML_UTF8:
                     policy += "; style-src 'unsafe-inline'"
             except RepresentationError as exc:
                 if exc.status == 406:
