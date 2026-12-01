@@ -26,6 +26,7 @@ The service does not keep:
 - `GET /api/v1/arks/{ark}?info` returns a public Level-1 projection
 - `GET /api/v1/arks/{ark}?metadata` prefers the configured representation (`RESOLVER_DEFAULT_METADATA_SCHEMA`, initially `oai_dc`) and redirects to the original when the conversion is unavailable
 - `?metadata=<format>` selects a representation from the [conversion matrix](docs/api-reference.md)
+- `?metadata=oai_dc&view=source` displays the generated XML with literal tags and whitespace in browsers such as Safari. See [Reading XML in a browser](docs/api-reference.md#reading-xml-in-a-browser).
 - `?metadata=original` returns the exact published Level-2 bytes and their declared media type
 
 The [MIME and UTF-8 deposit contract](docs/api-reference.md#mime-types-and-the-utf-8-deposit-contract)
