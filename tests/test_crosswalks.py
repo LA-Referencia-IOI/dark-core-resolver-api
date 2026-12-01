@@ -448,3 +448,19 @@ def test_unsupported_metadata_default_is_reported_at_startup(monkeypatch):
     monkeypatch.setenv("RESOLVER_DEFAULT_METADATA_SCHEMA", "moods")
     with pytest.raises(ValidationError, match="RESOLVER_DEFAULT_METADATA_SCHEMA"):
         Settings(_env_file=None)
+
+
+@pytest.mark.parametrize("target", ["xoai", "oai_dc", ""])
+def test_xml_source_view_preserves_generated_bytes(client, publish, target):
+    raw = xoai()
+    publish("xoai", "application/xml", raw)
+    url = ARK + "?metadata=" + target
+    source = client.get(url + "&view=source")
+    assert source.status_code == 200
+    assert source.content == client.get(url).content
+    assert source.headers["content-type"] == "text/plain; charset=utf-8"
+    assert source.headers["x-content-type-options"] == "nosniff"
+    assert source.headers["content-security-policy"] == "sandbox; default-src 'none'"
+    original = client.get(ARK + "?metadata=original&view=source")
+    assert original.content == raw
+    assert original.headers["content-type"] == "application/xml"

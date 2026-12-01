@@ -95,7 +95,7 @@ class ResolverService:
             alternate_urls=level1.alternate_urls,
         )
 
-    def build_metadata_response(self, raw_ark: str, target: str | None) -> Response:
+    def build_metadata_response(self, raw_ark: str, target: str | None, *, source_view: bool = False) -> Response:
         info = self._get_ark_info(raw_ark)
         level1 = self._get_level1_metadata(info.cid)
         ref = level1.original_metadata
@@ -123,7 +123,9 @@ class ResolverService:
             try:
                 content, mime = self.crosswalks.render(ref.schema_, media, document.content, requested)
                 # Native XML viewers use inline styles to display their document tree.
-                if mime == XML_UTF8:
+                if source_view and mime == XML_UTF8:
+                    mime = "text/plain; charset=utf-8"
+                elif mime == XML_UTF8:
                     policy += "; style-src 'unsafe-inline'"
             except RepresentationError as exc:
                 if exc.status == 406:

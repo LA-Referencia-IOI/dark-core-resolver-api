@@ -9,6 +9,8 @@ from app.crosswalks.formats import REPRESENTATIONS
 def build_api_router(default_metadata_schema: str) -> APIRouter:
     router = APIRouter(prefix="/arks", tags=["ARKs"])
     views = {"parameters": [
+        {"name": "view", "in": "query", "schema": {"type": "string", "enum": ["source"]},
+         "description": "Display generated XML as UTF-8 text with its markup and whitespace."},
         {"name": "info", "in": "query", "schema": {"type": "string"}, "allowEmptyValue": True},
         {"name": "metadata", "in": "query", "allowEmptyValue": True,
          "description": "An empty value selects this Resolver's default representation.",
