@@ -57,6 +57,8 @@ def test_title_only_l1_serves_info_and_original(client, publish):
 
     info = client.get(path + "?info")
     assert info.status_code == 200
+    assert info.headers["content-type"] == "application/json; charset=utf-8"
+    assert "Sólo un título".encode("utf-8") in info.content
     data = info.json()
     assert data["title"] == "Sólo un título"
     assert data["authors"] is None
