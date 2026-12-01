@@ -116,11 +116,15 @@ class ResolverService:
         except Exception as exc:
             raise HTTPException(status_code=502, detail="Metadata backend unavailable") from exc
 
+        policy = "sandbox; default-src 'none'"
         if requested == "original":
             content, mime = document.content, media.original_header
         else:
             try:
                 content, mime = self.crosswalks.render(ref.schema_, media, document.content, requested)
+                # Native XML viewers use inline styles to display their document tree.
+                if ref.schema_ != requested or media.family == "application/json":
+                    policy += "; style-src 'unsafe-inline'"
             except RepresentationError as exc:
                 if exc.status == 406:
                     return self._unavailable(target, ref.schema_, original, exc.code, str(exc))
@@ -131,7 +135,7 @@ class ResolverService:
         return Response(content=content, headers={
             "Content-Type": mime,
             "X-Content-Type-Options": "nosniff",
-            "Content-Security-Policy": "sandbox; default-src 'none'",
+            "Content-Security-Policy": policy,
         })
 
     @staticmethod
